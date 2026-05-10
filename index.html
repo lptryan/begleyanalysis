@@ -327,6 +327,102 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; bord
 /* lightbox */
 [data-theme="light"] #lb           { background: rgba(0,0,0,.85); }
 
+
+/* ━━━━━━━━━━━━━━ PAGE GUIDE ━━━━━━━━━━━━━━ */
+.pg-intro {
+  background: var(--bg-card); border: 1px solid var(--border-sub);
+  border-radius: 8px; padding: 18px 22px; margin-bottom: 28px;
+  font-size: 14px; color: var(--text-2); line-height: 1.75;
+}
+.pg-intro strong { color: var(--text-1); }
+
+.pg-tag {
+  display: inline-block; font-size: 11px; font-weight: 700;
+  padding: 2px 9px; border-radius: 10px; margin-left: 8px;
+  letter-spacing: .04em; text-transform: uppercase; vertical-align: middle;
+}
+.pg-tag-nav    { background: var(--live-bg); color: var(--accent-ok); border: 1px solid var(--live-bd); }
+.pg-tag-hidden { background: var(--hid-bg);  color: var(--accent-hl); border: 1px solid var(--hid-bd); }
+.pg-tag-draft  { background: var(--drf-bg);  color: var(--accent-dr); border: 1px solid var(--drf-bd); }
+
+.pg-section {
+  margin-bottom: 36px;
+}
+.pg-section-hdr {
+  font-size: 13px; font-weight: 700; color: var(--gold);
+  letter-spacing: .06em; text-transform: uppercase;
+  border-bottom: 2px solid var(--gold); padding-bottom: 8px;
+  margin-bottom: 14px;
+}
+.pg-section-note {
+  font-size: 13px; color: var(--text-3); margin-bottom: 16px;
+  font-style: italic; line-height: 1.6;
+}
+
+.pg-item { margin-bottom: 4px; }
+
+.pg-l1 { margin-left: 0; }
+.pg-l2 { margin-left: 0; }
+
+.pg-children {
+  margin-left: 40px; margin-top: 4px;
+  border-left: 2px solid var(--border);
+  padding-left: 20px; padding-top: 4px;
+}
+
+.pg-row {
+  display: flex; gap: 14px; align-items: flex-start;
+  background: var(--bg-card); border: 1px solid var(--border-sub);
+  border-radius: 8px; padding: 14px 16px; margin-bottom: 8px;
+  transition: border-color .15s;
+}
+.pg-row:hover { border-color: var(--border); }
+
+.pg-icon { font-size: 22px; line-height: 1; flex-shrink: 0; margin-top: 2px; }
+
+.pg-name {
+  font-size: 15px; font-weight: 700; color: var(--text-1);
+  display: inline; margin-right: 4px;
+}
+.pg-desc {
+  font-size: 13px; color: var(--text-2); line-height: 1.7;
+  margin-top: 6px;
+}
+
+
+/* ━━━━━━━━━━━━━━ QUICK LINKS ━━━━━━━━━━━━━━ */
+.ql-wrap { margin-bottom: 36px; }
+
+.ql-section-hdr {
+  font-size: 13px; font-weight: 700; color: var(--gold);
+  letter-spacing: .06em; text-transform: uppercase;
+  border-bottom: 2px solid var(--gold); padding-bottom: 8px;
+  margin-bottom: 18px;
+}
+
+.ql-group { margin-bottom: 20px; }
+
+.ql-group-label {
+  font-size: 11px; font-weight: 700; color: var(--text-3);
+  text-transform: uppercase; letter-spacing: .08em;
+  margin-bottom: 8px; padding-left: 4px;
+}
+
+.ql-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 16px; margin-bottom: 6px;
+  background: var(--bg-card); border: 1px solid var(--border-sub);
+  border-radius: 8px; text-decoration: none;
+  color: var(--text-1); transition: border-color .12s, background .12s;
+}
+.ql-item:hover {
+  border-color: var(--gold); background: var(--bg-card2);
+  color: var(--text-1);
+}
+.ql-icon { font-size: 18px; flex-shrink: 0; }
+.ql-name { font-size: 14px; font-weight: 600; flex: 1; color: var(--text-1); }
+.ql-arr  { font-size: 14px; color: var(--gold); flex-shrink: 0; }
+
 </style>
 </head>
 <body>
@@ -352,14 +448,15 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; bord
 
 <!-- Tab bar -->
 <div class="tabs" role="tablist">
-  <div class="tab active" role="tab" aria-selected="true"  onclick="showTab('map',this)"         tabindex="0">🗺 Site Map</div>
-  <div class="tab"        role="tab" aria-selected="false" onclick="showTab('content',this)"      tabindex="0">📄 Content Breakdown</div>
-  <div class="tab"        role="tab" aria-selected="false" onclick="showTab('notes',this)"        tabindex="0">⚠️ Notes &amp; Issues</div>
-  <div class="tab"        role="tab" aria-selected="false" onclick="showTab('screenshots',this)"  tabindex="0">📸 Screenshots</div>
+  <div class="tab active" role="tab" aria-selected="true"  onclick="showTab('outline',this)"      tabindex="0">📋 Page Guide</div>
+  <div class="tab"        role="tab" aria-selected="false" onclick="showTab('map',this)"           tabindex="0">🗺 Site Map</div>
+  <div class="tab"        role="tab" aria-selected="false" onclick="showTab('content',this)"       tabindex="0">📄 Content Breakdown</div>
+  <div class="tab"        role="tab" aria-selected="false" onclick="showTab('notes',this)"         tabindex="0">⚠️ Notes &amp; Issues</div>
+  <div class="tab"        role="tab" aria-selected="false" onclick="showTab('screenshots',this)"   tabindex="0">📸 Screenshots</div>
 </div>
 
 <!-- ══════════════ SITE MAP ══════════════ -->
-<div class="panel active" id="tab-map" role="tabpanel">
+<div class="panel" id="tab-map" role="tabpanel">
 <div class="wrap">
 <div class="map-wrap">
 
@@ -765,6 +862,314 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; bord
 </div>
 </div>
 
+
+<!-- ══════════════ PAGE GUIDE ══════════════ -->
+<div class="panel active" id="tab-outline" role="tabpanel">
+<div class="wrap">
+
+
+<div class="ql-wrap">
+  <div class="ql-section-hdr">All Pages — Quick Links</div>
+
+  <div class="ql-group">
+    <div class="ql-group-label">In the Menu</div>
+    <a class="ql-item" href="https://patriciabegley.lpthomesearch.com/" target="_blank" rel="noopener">
+      <span class="ql-icon">🏠</span><span class="ql-name">Home</span><span class="ql-arr">↗</span>
+    </a>
+    <a class="ql-item" href="https://patriciabegley.lpthomesearch.com/listing" target="_blank" rel="noopener">
+      <span class="ql-icon">🔍</span><span class="ql-name">All Listings</span><span class="ql-arr">↗</span>
+    </a>
+    <a class="ql-item" href="https://patriciabegley.lpthomesearch.com/featured-listing" target="_blank" rel="noopener">
+      <span class="ql-icon">⭐</span><span class="ql-name">Featured Listings</span><span class="ql-arr">↗</span>
+    </a>
+    <a class="ql-item" href="https://patriciabegley.lpthomesearch.com/sell-my-home" target="_blank" rel="noopener">
+      <span class="ql-icon">📦</span><span class="ql-name">Sell My Home</span><span class="ql-arr">↗</span>
+    </a>
+    <a class="ql-item" href="https://patriciabegley.lpthomesearch.com/home-valuation" target="_blank" rel="noopener">
+      <span class="ql-icon">💰</span><span class="ql-name">Home Valuation</span><span class="ql-arr">↗</span>
+    </a>
+    <a class="ql-item" href="https://patriciabegley.lpthomesearch.com/about-us" target="_blank" rel="noopener">
+      <span class="ql-icon">👥</span><span class="ql-name">About Us</span><span class="ql-arr">↗</span>
+    </a>
+    <a class="ql-item" href="https://patriciabegley.lpthomesearch.com/contact-us" target="_blank" rel="noopener">
+      <span class="ql-icon">📞</span><span class="ql-name">Contact Us</span><span class="ql-arr">↗</span>
+    </a>
+  </div>
+
+  <div class="ql-group">
+    <div class="ql-group-label">Not in the Menu</div>
+    <a class="ql-item" href="https://patriciabegley.lpthomesearch.com/agents/detail/8916186" target="_blank" rel="noopener">
+      <span class="ql-icon">👤</span><span class="ql-name">Agent Profile — Patricia Begley</span><span class="ql-arr">↗</span>
+    </a>
+    <a class="ql-item" href="https://patriciabegley.lpthomesearch.com/mortgage-calculator" target="_blank" rel="noopener">
+      <span class="ql-icon">🧮</span><span class="ql-name">Mortgage Calculator</span><span class="ql-arr">↗</span>
+    </a>
+    <a class="ql-item" href="https://patriciabegley.lpthomesearch.com/reviews" target="_blank" rel="noopener">
+      <span class="ql-icon">⭐</span><span class="ql-name">Reviews</span><span class="ql-arr">↗</span>
+    </a>
+    <a class="ql-item" href="https://patriciabegley.lpthomesearch.com/mortgage-lender" target="_blank" rel="noopener">
+      <span class="ql-icon">💼</span><span class="ql-name">Mortgage Lender</span><span class="ql-arr">↗</span>
+    </a>
+    <a class="ql-item" href="https://patriciabegley.lpthomesearch.com/site/privacy-terms" target="_blank" rel="noopener">
+      <span class="ql-icon">📋</span><span class="ql-name">Privacy &amp; Terms</span><span class="ql-arr">↗</span>
+    </a>
+  </div>
+
+  <div class="ql-group">
+    <div class="ql-group-label">Incomplete Pages</div>
+    <a class="ql-item" href="https://patriciabegley.lpthomesearch.com/blog" target="_blank" rel="noopener">
+      <span class="ql-icon">📝</span><span class="ql-name">Blog</span><span class="ql-arr">↗</span>
+    </a>
+    <a class="ql-item" href="https://patriciabegley.lpthomesearch.com/blank-1" target="_blank" rel="noopener">
+      <span class="ql-icon">🚧</span><span class="ql-name">Blank-1 (draft)</span><span class="ql-arr">↗</span>
+    </a>
+    <a class="ql-item" href="https://patriciabegley.lpthomesearch.com/sold-listing/detail/999999999/123-Chime-Ave" target="_blank" rel="noopener">
+      <span class="ql-icon">🏡</span><span class="ql-name">Sold Listing Template (demo URL)</span><span class="ql-arr">↗</span>
+    </a>
+  </div>
+</div>
+
+<div class="pg-intro">
+  <p>This is a plain-English overview of every page on <strong>patriciabegley.lpthomesearch.com</strong> — what it does, who it's for, and how it connects to the rest of the site. Pages marked <span class="pg-tag pg-tag-nav">In Menu</span> are reachable from the top navigation. Pages marked <span class="pg-tag pg-tag-hidden">Not in Menu</span> exist but aren't linked from the main nav. Pages marked <span class="pg-tag pg-tag-draft">Incomplete</span> are unfinished.</p>
+</div>
+
+<!-- SECTION: Main Menu -->
+<div class="pg-section">
+  <div class="pg-section-hdr">Pages Visitors Can Find in the Top Menu</div>
+
+  <div class="pg-item pg-l1">
+    <div class="pg-row">
+      <span class="pg-icon">🏠</span>
+      <div>
+        <strong class="pg-name">Home Page</strong>
+        <span class="pg-tag pg-tag-nav">In Menu</span>
+        <p class="pg-desc">The front door of the website. Visitors land here first and can search for properties, learn about Patricia, see current listings, calculate a mortgage, find out what their home is worth, and get in touch — all on one page.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pg-item pg-l1">
+    <div class="pg-row">
+      <span class="pg-icon">🏘</span>
+      <div>
+        <strong class="pg-name">Buy</strong>
+        <span class="pg-tag pg-tag-nav">Menu Dropdown</span>
+        <p class="pg-desc">A dropdown in the top menu with two options for buyers.</p>
+      </div>
+    </div>
+    <div class="pg-children">
+      <div class="pg-item pg-l2">
+        <div class="pg-row">
+          <span class="pg-icon">🔍</span>
+          <div>
+            <strong class="pg-name">All Listings</strong>
+            <p class="pg-desc">A full property search page. Visitors can browse every home for sale, filter by price, type, and location, switch between list and map view, and click into individual property pages.</p>
+          </div>
+        </div>
+      </div>
+      <div class="pg-item pg-l2">
+        <div class="pg-row">
+          <span class="pg-icon">⭐</span>
+          <div>
+            <strong class="pg-name">Featured Listings</strong>
+            <p class="pg-desc">A curated shortlist of hand-picked properties — same search experience as All Listings but filtered to the team's highlighted homes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pg-item pg-l1">
+    <div class="pg-row">
+      <span class="pg-icon">🏷</span>
+      <div>
+        <strong class="pg-name">Sell</strong>
+        <span class="pg-tag pg-tag-nav">Menu Dropdown</span>
+        <p class="pg-desc">A dropdown for homeowners thinking about selling.</p>
+      </div>
+    </div>
+    <div class="pg-children">
+      <div class="pg-item pg-l2">
+        <div class="pg-row">
+          <span class="pg-icon">📦</span>
+          <div>
+            <strong class="pg-name">Sell My Home</strong>
+            <p class="pg-desc">Explains the selling process and invites homeowners to reach out. Includes a contact form so Patricia's team can follow up.</p>
+          </div>
+        </div>
+      </div>
+      <div class="pg-item pg-l2">
+        <div class="pg-row">
+          <span class="pg-icon">💰</span>
+          <div>
+            <strong class="pg-name">Home Valuation</strong>
+            <p class="pg-desc">A tool where homeowners enter their address to get an instant estimate of what their home might be worth in today's market.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pg-item pg-l1">
+    <div class="pg-row">
+      <span class="pg-icon">🤝</span>
+      <div>
+        <strong class="pg-name">Connect</strong>
+        <span class="pg-tag pg-tag-nav">Menu Dropdown</span>
+        <p class="pg-desc">A dropdown for visitors who want to learn about the team or get in touch.</p>
+      </div>
+    </div>
+    <div class="pg-children">
+      <div class="pg-item pg-l2">
+        <div class="pg-row">
+          <span class="pg-icon">👥</span>
+          <div>
+            <strong class="pg-name">About Us</strong>
+            <p class="pg-desc">Introduces the Patricia Begley Team — their mission, values, 4 service pillars, the neighbourhoods they serve, and client testimonials. Ends with a contact form.</p>
+          </div>
+        </div>
+      </div>
+      <div class="pg-item pg-l2">
+        <div class="pg-row">
+          <span class="pg-icon">📞</span>
+          <div>
+            <strong class="pg-name">Contact Us</strong>
+            <p class="pg-desc">A simple page with a contact form, Patricia's phone number and email, and the office address in Whitby, ON.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION: Hidden but live -->
+<div class="pg-section">
+  <div class="pg-section-hdr">Live Pages — Not Linked from the Menu</div>
+  <p class="pg-section-note">These pages are fully built and working, but visitors can only find them if they know the direct link. They're not reachable from the top navigation.</p>
+
+  <div class="pg-item pg-l1">
+    <div class="pg-row">
+      <span class="pg-icon">👤</span>
+      <div>
+        <strong class="pg-name">Patricia Begley — Agent Profile</strong>
+        <span class="pg-tag pg-tag-hidden">Not in Menu</span>
+        <p class="pg-desc">Patricia's full professional profile: her bio, headshot, social media links, and a live feed of all 30 of her current property listings. Also includes separate contact forms for buyers and sellers. This is the most listing-rich page on the site.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pg-item pg-l1">
+    <div class="pg-row">
+      <span class="pg-icon">🧮</span>
+      <div>
+        <strong class="pg-name">Mortgage Calculator</strong>
+        <span class="pg-tag pg-tag-hidden">Not in Menu</span>
+        <p class="pg-desc">An interactive calculator where visitors can enter a home price, down payment, loan term, and interest rate to see estimated monthly payments. Also includes an amortization schedule and a glossary explaining mortgage terms in plain English.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pg-item pg-l1">
+    <div class="pg-row">
+      <span class="pg-icon">⭐</span>
+      <div>
+        <strong class="pg-name">Reviews</strong>
+        <span class="pg-tag pg-tag-hidden">Not in Menu</span>
+        <p class="pg-desc">A page showcasing client reviews and testimonials, positioned around a "luxury concierge experience" theme. Strong social proof — but currently only reachable with a direct link.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pg-item pg-l1">
+    <div class="pg-row">
+      <span class="pg-icon">💼</span>
+      <div>
+        <strong class="pg-name">Mortgage Lender</strong>
+        <span class="pg-tag pg-tag-hidden">Not in Menu</span>
+        <p class="pg-desc">A page intended for a mortgage lender partner. Currently only has two generic contact forms — no lender name, photo, or bio has been added yet. The page title also shows "Real Estate Team" instead of a lender's name.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pg-item pg-l1">
+    <div class="pg-row">
+      <span class="pg-icon">📋</span>
+      <div>
+        <strong class="pg-name">Privacy &amp; Terms</strong>
+        <span class="pg-tag pg-tag-hidden">Footer Only</span>
+        <p class="pg-desc">A legal page covering the Terms of Service, Privacy Policy, and Cookie Policy. Linked from the footer of every page and from the consent checkbox on all contact forms.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION: Incomplete -->
+<div class="pg-section">
+  <div class="pg-section-hdr">Incomplete / Work-in-Progress Pages</div>
+  <p class="pg-section-note">These pages are publicly accessible and show up in Google — but they don't have finished content yet.</p>
+
+  <div class="pg-item pg-l1">
+    <div class="pg-row">
+      <span class="pg-icon">📝</span>
+      <div>
+        <strong class="pg-name">Blog</strong>
+        <span class="pg-tag pg-tag-draft">Incomplete</span>
+        <p class="pg-desc">A blog section has been set up on the site, but no articles have been written or published yet. The page loads but shows nothing — it appears blank to visitors. Google can currently find and index this empty page.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pg-item pg-l1">
+    <div class="pg-row">
+      <span class="pg-icon">🚧</span>
+      <div>
+        <strong class="pg-name">Blank-1</strong>
+        <span class="pg-tag pg-tag-draft">Incomplete</span>
+        <p class="pg-desc">An unfinished draft page that only shows the site header, a list of neighbourhood links, and the footer — no actual content. It appears to be a staging area or work-in-progress. Like the blog, it's publicly visible and can be found by Google.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION: Automatic pages -->
+<div class="pg-section">
+  <div class="pg-section-hdr">Automatic Pages (Generated by the System)</div>
+  <p class="pg-section-note">These pages are created automatically by the website platform — you don't need to build or manage them manually.</p>
+
+  <div class="pg-item pg-l1">
+    <div class="pg-row">
+      <span class="pg-icon">🏡</span>
+      <div>
+        <strong class="pg-name">Sold Property Pages</strong>
+        <p class="pg-desc">Every sold property automatically gets its own page with the sold price, photos, property details, room specs, and a map. Patricia's contact info and lead forms appear on every one.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pg-item pg-l1">
+    <div class="pg-row">
+      <span class="pg-icon">📍</span>
+      <div>
+        <strong class="pg-name">Neighbourhood Pages</strong>
+        <p class="pg-desc">One page per service area — Oshawa, Pickering, Brampton, Whitby, Brooklin, Ajax, Clarington, Scugog, and Kawartha Lakes. Each shows local listings and area information.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pg-item pg-l1">
+    <div class="pg-row">
+      <span class="pg-icon">🔎</span>
+      <div>
+        <strong class="pg-name">Filtered Search Views</strong>
+        <p class="pg-desc">The All Listings page can be filtered by property type — Single Family, Multi-Family, Condos, Open Houses, New Homes, and Price Reduced. Each filter creates a shareable URL.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+
 <!-- ══════════════ SCREENSHOTS ══════════════ -->
 <div class="panel" id="tab-screenshots" role="tabpanel">
 <div class="wrap">
@@ -1052,7 +1457,7 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; bord
 
 // ── Theme toggle ──
 (function() {
-  var saved = localStorage.getItem('theme') || 'dark';
+  var saved = localStorage.getItem('theme') || 'light';
   applyTheme(saved);
 })();
 
